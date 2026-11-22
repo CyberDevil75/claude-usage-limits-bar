@@ -26,8 +26,8 @@ const lingua = atom({ plugin: 'usage-limits-bar', key: 'lingua' } as const, null
 const PAGINA_UTILIZZO = 'https://claude.ai/settings/usage'
 const LARGHEZZA_BARRA = 10
 
-// EN: Bar colours: green below 50%, yellow from 50%, orange from 70%, red from 90%.
-// IT: Colori della barra: verde sotto il 50%, giallo dal 50%, arancione dal 70%, rosso dal 90%.
+// EN: Bar colours: green up to 69%, yellow 70-79%, orange 80-89%, red from 90%.
+// IT: Colori della barra: verde fino al 69%, giallo 70-79%, arancione 80-89%, rosso dal 90%.
 const VERDE = '#3fb950'
 const GIALLO = '#d29922'
 const ARANCIONE = '#f0883e'
@@ -75,8 +75,8 @@ async function rileva($: EngineInterface, opzione: string): Promise<LinguaScelta
 
 function colore(pct: number): string {
   if (pct >= 90) return ROSSO
-  if (pct >= 70) return ARANCIONE
-  if (pct >= 50) return GIALLO
+  if (pct >= 80) return ARANCIONE
+  if (pct >= 70) return GIALLO
   return VERDE
 }
 

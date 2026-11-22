@@ -43,7 +43,7 @@ test('italiano: barre, colori, conto alla rovescia e data', { options: { fuso_or
   const s = await ui.find({ type: 'Text', text: /^Sessione .*23\.5%/ })
   const w = await ui.find({ type: 'Text', text: /^Settimana .*87%/ })
   expect(JSON.stringify(s)).toContain('"color":"#3fb950"},"children":["██"]')
-  // EN: 87% is orange (70–89%). / IT: 87% è arancione (70–89%).
+  // EN: 87% is orange (80–89%). / IT: 87% è arancione (80–89%).
   expect(JSON.stringify(w)).toContain('"color":"#f0883e"},"children":["█████████"]')
   expect(await ui.find({ type: 'Text', text: /si azzera tra 2 h 14 min/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /si azzera lun 23 nov alle 09:00/ })).toBeTruthy()
@@ -79,7 +79,7 @@ test('without a reading, in English', async ($, on) => {
 
 // EN: Each threshold gets its colour. / IT: Ogni soglia ha il suo colore.
 test('soglie dei colori / colour thresholds', async ($, on) => {
-  const casi: [number, string][] = [[49, '#3fb950'], [50, '#d29922'], [69, '#d29922'], [70, '#f0883e'], [89.9, '#f0883e'], [90, '#f85149'], [100, '#f85149']]
+  const casi: [number, string][] = [[0, '#3fb950'], [69, '#3fb950'], [69.9, '#3fb950'], [70, '#d29922'], [79.9, '#d29922'], [80, '#f0883e'], [89.9, '#f0883e'], [90, '#f85149'], [100, '#f85149']]
   let pct = 0
   on('state.get', (_: unknown, e: unknown) => {
     const key = (e as { key: string }).key

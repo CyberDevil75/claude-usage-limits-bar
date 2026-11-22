@@ -38,7 +38,7 @@ The mod picks the language in this order:
 | **Session** | The **5-hour session limit** (`five_hour` window): percent used and how long until it resets (`2 h 14 min`). |
 | **Week** | The **weekly limit** (`seven_day` window): percent used and the day and time it resets. |
 | **Bar** | 10 blocks, filled in proportion to the percentage. |
-| **Colour** | 🟢 green below 50% · 🟡 yellow from 50% to 69% · 🟠 orange from 70% to 89% · 🔴 red from 90%. |
+| **Colour** | 🟢 green up to 69% · 🟡 yellow from 70% to 79% · 🟠 orange from 80% to 89% · 🔴 red from 90%. |
 
 Any other window the API reports (for example a gateway's `spend_limit`) is listed by the `/usage-limits` command.
 
@@ -136,7 +136,7 @@ La mod sceglie la lingua in questo ordine:
 | **Sessione** | Il **limite di sessione di 5 ore** (finestra `five_hour`): percentuale usata e quanto manca all'azzeramento (`2 h 14 min`). |
 | **Settimana** | Il **limite settimanale** (finestra `seven_day`): percentuale usata, giorno e ora dell'azzeramento. |
 | **Barra** | 10 blocchi, riempiti in proporzione alla percentuale. |
-| **Colore** | 🟢 verde sotto il 50% · 🟡 giallo dal 50 al 69% · 🟠 arancione dal 70 all'89% · 🔴 rosso dal 90%. |
+| **Colore** | 🟢 verde fino al 69% · 🟡 giallo dal 70 al 79% · 🟠 arancione dall'80 all'89% · 🔴 rosso dal 90%. |
 
 Qualsiasi altra finestra riportata dall'API (per esempio lo `spend_limit` di un gateway) compare nel comando `/utilizzo`.
 
