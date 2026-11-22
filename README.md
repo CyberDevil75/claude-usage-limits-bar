@@ -18,7 +18,7 @@ Session ██░░░░░░░░ 23.5% · resets in 2 h 14 min   Week █�
 
 ![claude-usage-limits-bar in the Claude desktop app, English texts: the band above the prompt box shows Session 81% in red, resets in 20 min, and Week 32% in green, resets Thu 26 Nov at 08:00](docs/screenshot-en.png)
 
-*The same band in the Claude desktop app, in English, above the prompt box: the session is past 80%, so its bar is red; the week is still green.*
+*The same band in the Claude desktop app, in English, above the prompt box: the session bar is high, the week bar is still green. (Taken with an earlier version, when red started at 80%: today 81% is orange.)*
 
 ### Language
 
@@ -38,7 +38,7 @@ The mod picks the language in this order:
 | **Session** | The **5-hour session limit** (`five_hour` window): percent used and how long until it resets (`2 h 14 min`). |
 | **Week** | The **weekly limit** (`seven_day` window): percent used and the day and time it resets. |
 | **Bar** | 10 blocks, filled in proportion to the percentage. |
-| **Colour** | 🟢 green below 50% · 🟡 yellow from 50% to 79% · 🔴 red from 80%. |
+| **Colour** | 🟢 green below 50% · 🟡 yellow from 50% to 69% · 🟠 orange from 70% to 89% · 🔴 red from 90%. |
 
 Any other window the API reports (for example a gateway's `spend_limit`) is listed by the `/usage-limits` command.
 
@@ -116,7 +116,7 @@ Sessione ██░░░░░░░░ 23.5% · si azzera tra 2 h 14 min   Sett
 
 ![claude-usage-limits-bar nell'app desktop di Claude, testi in italiano: la riga sopra la casella del prompt mostra Sessione 81% in rosso, si azzera tra 19 min, e Settimana 33% in verde, si azzera gio 26 nov alle 09:00](docs/screenshot-it.png)
 
-*La stessa riga nell'app desktop di Claude, in italiano, sopra la casella del prompt: la sessione ha superato l'80%, quindi la barra è rossa; la settimana è ancora verde.*
+*La stessa riga nell'app desktop di Claude, in italiano, sopra la casella del prompt: la barra della sessione è alta, quella della settimana è ancora verde. (Fatto con una versione precedente, quando il rosso partiva dall'80%: oggi l'81% è arancione.)*
 
 ### Lingua
 
@@ -136,7 +136,7 @@ La mod sceglie la lingua in questo ordine:
 | **Sessione** | Il **limite di sessione di 5 ore** (finestra `five_hour`): percentuale usata e quanto manca all'azzeramento (`2 h 14 min`). |
 | **Settimana** | Il **limite settimanale** (finestra `seven_day`): percentuale usata, giorno e ora dell'azzeramento. |
 | **Barra** | 10 blocchi, riempiti in proporzione alla percentuale. |
-| **Colore** | 🟢 verde sotto il 50% · 🟡 giallo dal 50 al 79% · 🔴 rosso dall'80%. |
+| **Colore** | 🟢 verde sotto il 50% · 🟡 giallo dal 50 al 69% · 🟠 arancione dal 70 all'89% · 🔴 rosso dal 90%. |
 
 Qualsiasi altra finestra riportata dall'API (per esempio lo `spend_limit` di un gateway) compare nel comando `/utilizzo`.
 

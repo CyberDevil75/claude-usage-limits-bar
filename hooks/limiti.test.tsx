@@ -43,7 +43,8 @@ test('italiano: barre, colori, conto alla rovescia e data', { options: { fuso_or
   const s = await ui.find({ type: 'Text', text: /^Sessione .*23\.5%/ })
   const w = await ui.find({ type: 'Text', text: /^Settimana .*87%/ })
   expect(JSON.stringify(s)).toContain('"color":"#3fb950"},"children":["██"]')
-  expect(JSON.stringify(w)).toContain('"color":"#f85149"},"children":["█████████"]')
+  // EN: 87% is orange (70–89%). / IT: 87% è arancione (70–89%).
+  expect(JSON.stringify(w)).toContain('"color":"#f0883e"},"children":["█████████"]')
   expect(await ui.find({ type: 'Text', text: /si azzera tra 2 h 14 min/ })).toBeTruthy()
   expect(await ui.find({ type: 'Text', text: /si azzera lun 23 nov alle 09:00/ })).toBeTruthy()
   await ui.unmount()
@@ -74,4 +75,23 @@ test('without a reading, in English', async ($, on) => {
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' } as never)
   expect(await ui.find({ type: 'Text', text: /waiting for the first response/ })).toBeTruthy()
   await ui.unmount()
+})
+
+// EN: Each threshold gets its colour. / IT: Ogni soglia ha il suo colore.
+test('soglie dei colori / colour thresholds', async ($, on) => {
+  const casi: [number, string][] = [[49, '#3fb950'], [50, '#d29922'], [69, '#d29922'], [70, '#f0883e'], [89.9, '#f0883e'], [90, '#f85149'], [100, '#f85149']]
+  let pct = 0
+  on('state.get', (_: unknown, e: unknown) => {
+    const key = (e as { key: string }).key
+    if (key === 'lettura') return { value: { value: { finestre: [{ kind: 'five_hour', percentUsed: pct }], letturaAlle: 0 }, version: 1 } }
+    if (key === 'lingua') return { value: { value: { lingua: 'en', fonte: 'option' }, version: 1 } }
+    return { value: { value: 0, version: 1 } }
+  })
+  for (const [p, colore] of casi) {
+    pct = p
+    const ui = await $.ui.mount({ ...BAND, surface: 'terminal' } as never)
+    const s = await ui.find({ type: 'Text', text: /^Session / })
+    expect(JSON.stringify(s)).toContain(`"bold":true,"color":"${colore}"`)
+    await ui.unmount()
+  }
 })
