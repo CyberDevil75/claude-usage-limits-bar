@@ -12,6 +12,6 @@ export type LinguaScelta = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'usage-limits-bar': { lettura: Lettura | null; tick: number; lingua: LinguaScelta | null }
+    'usage-limits-bar': { lettura: Lettura | null; tick: number; lingua: LinguaScelta | null; campanella: boolean }
   }
 }

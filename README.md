@@ -42,6 +42,16 @@ The mod picks the language in this order:
 
 Any other window the API reports (for example a gateway's `spend_limit`) is listed by the `/usage-limits` command.
 
+### Chime
+
+At the right of the band, the **🔕 Chime OFF** button turns a sound alert on or off **for that chat only**. It is off in every new session; turning it on rings once as a confirmation. While on, it rings:
+
+- when Claude finishes answering;
+- when Claude asks you a question or presents a plan;
+- when a permission is requested.
+
+It plays a system sound (Windows `chimes.wav`, macOS `Glass.aiff`, Linux freedesktop `complete.oga` through `paplay`). Tried on Windows; macOS and Linux are untested. The sound comes from the computer where the session runs.
+
 ### Where the numbers come from
 
 These are **real figures, not estimates**. Every response from the Claude API carries the account's rate-limit windows, and Claude Code exposes them to mods through `$.session.usage()` and the `session.measure` event. They are the same numbers shown on **claude.ai → Settings → Usage**.
@@ -57,7 +67,7 @@ These are **real figures, not estimates**. Every response from the Claude API ca
 
 ### Privacy
 
-The mod sends nothing anywhere: no network calls, no files written, no telemetry. It only reads the figures Claude Code already has and draws them on screen.
+The mod sends nothing anywhere: no network calls, no files written, no telemetry. It reads the figures Claude Code already has and draws them on screen. Only when the chime is on, it runs the system's sound player.
 
 ### Install
 
@@ -140,6 +150,16 @@ La mod sceglie la lingua in questo ordine:
 
 Qualsiasi altra finestra riportata dall'API (per esempio lo `spend_limit` di un gateway) compare nel comando `/utilizzo`.
 
+### Campanellina
+
+A destra della riga, il pulsante **🔕 Campanella OFF** accende o spegne un avviso sonoro **solo per quella chat**. In ogni nuova sessione è spenta; accendendola suona una volta come conferma. Quando è accesa suona:
+
+- quando Claude finisce di rispondere;
+- quando Claude ti fa una domanda o presenta un piano;
+- quando viene chiesto un permesso.
+
+Usa un suono di sistema (`chimes.wav` di Windows, `Glass.aiff` di macOS, `complete.oga` di freedesktop con `paplay` su Linux). Provata su Windows; su macOS e Linux non è stata provata. Il suono esce dal computer su cui gira la sessione.
+
 ### Da dove arrivano i numeri
 
 Sono **dati reali, non stime**. Ogni risposta dell'API di Claude porta con sé le finestre di limite dell'account, e Claude Code le rende disponibili alle mod tramite `$.session.usage()` e l'evento `session.measure`. Sono gli stessi numeri della pagina **claude.ai → Impostazioni → Utilizzo**.
@@ -155,7 +175,7 @@ Sono **dati reali, non stime**. Ogni risposta dell'API di Claude porta con sé l
 
 ### Privacy
 
-La mod non invia nulla da nessuna parte: nessuna chiamata di rete, nessun file scritto, nessuna telemetria. Legge solo i valori che Claude Code ha già e li disegna a schermo.
+La mod non invia nulla da nessuna parte: nessuna chiamata di rete, nessun file scritto, nessuna telemetria. Legge i valori che Claude Code ha già e li disegna a schermo. Solo con la campanellina accesa, avvia il riproduttore di suoni del sistema.
 
 ### Installazione
 

@@ -95,3 +95,11 @@ test('soglie dei colori / colour thresholds', async ($, on) => {
     await ui.unmount()
   }
 })
+
+// EN: The chime switch is in the band and starts off. / IT: Il selettore della campanellina è nella riga e parte spento.
+test('selettore campanellina / chime switch', async ($, on) => {
+  on('state.get', stato('it', true))
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' } as never)
+  expect(await ui.find({ type: 'Button', text: /Campanella OFF/ })).toBeTruthy()
+  await ui.unmount()
+})

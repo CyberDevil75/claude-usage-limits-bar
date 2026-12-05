@@ -23,6 +23,45 @@ const tick = atom({ plugin: 'usage-limits-bar', key: 'tick' } as const, 0)
 // IT: La lingua in uso e da dove è stata rilevata.
 const lingua = atom({ plugin: 'usage-limits-bar', key: 'lingua' } as const, null)
 
+// EN: Chime on/off for this chat; off in every new session.
+// IT: Campanellina accesa o spenta per questa chat; spenta in ogni nuova sessione.
+const campanella = atom({ plugin: 'usage-limits-bar', key: 'campanella' } as const, false)
+
+// EN: System sound players, tried in order until one works: Windows, macOS, Linux.
+// IT: Riproduttori di sistema, provati in ordine finché uno funziona: Windows, macOS, Linux.
+const SUONI: string[][] = [
+  ['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', "(New-Object Media.SoundPlayer (Join-Path $env:SystemRoot 'Media\\chimes.wav')).PlaySync()"],
+  ['afplay', '/System/Library/Sounds/Glass.aiff'],
+  ['paplay', '/usr/share/sounds/freedesktop/stereo/complete.oga'],
+]
+// EN: Two events close together ring only once.
+// IT: Due eventi ravvicinati suonano una volta sola.
+const PAUSA_SUONO = 2000
+let ultimoSuono = 0
+
+async function suona($: EngineInterface): Promise<void> {
+  const ora = Date.now()
+  if (ora - ultimoSuono < PAUSA_SUONO) return
+  ultimoSuono = ora
+  for (const argv of SUONI) {
+    try {
+      const esito = await $.process.run(argv, { timeoutMs: 10_000 })
+      if (esito.exitCode === 0) return
+    } catch {
+      // EN: Player not available on this system: try the next one.
+      // IT: Riproduttore assente su questo sistema: si prova il successivo.
+    }
+  }
+}
+
+// EN: Rings only when the chime is on; never delays or breaks the event that called it.
+// IT: Suona solo se la campanellina è accesa; non ritarda né rompe l'evento che la chiama.
+function avvisa($: EngineInterface): void {
+  void (async () => {
+    if (await read($, campanella)) await suona($)
+  })().catch(() => {})
+}
+
 const PAGINA_UTILIZZO = 'https://claude.ai/settings/usage'
 const LARGHEZZA_BARRA = 10
 
@@ -224,20 +263,63 @@ export const register: Register = (on, options) => {
     }
   }).catch(() => ({ result: 'Could not read the limits. / Lettura dei limiti non riuscita.' }))
 
-  // EN: The band itself: two coloured bars, session and week.
+  // EN: Chime at the end of a main-loop answer (not for subagents or interrupted turns).
+  // IT: Campanellina a fine risposta (non per i subagent né per i turni interrotti).
+  on('turn.complete', async ($, e, next) => {
+    const out = await next(e)
+    if (!e.agentId && !e.isAborted) avvisa($)
+    return out
+  })
+
+  // EN: Chime when Claude asks a question or presents a plan.
+  // IT: Campanellina quando Claude fa una domanda o presenta un piano.
+  on('tool.call', { tool: 'AskUserQuestion' }, async ($, e, next) => {
+    avvisa($)
+    return next(e)
+  }).catch(($, e, next) => next(e))
+  on('tool.call', { tool: 'ExitPlanMode' }, async ($, e, next) => {
+    avvisa($)
+    return next(e)
+  }).catch(($, e, next) => next(e))
+
+  // EN: Chime when a permission is requested.
+  // IT: Campanellina quando viene chiesto un permesso.
+  on('classic.PermissionRequest', async ($, e, next) => {
+    avvisa($)
+    return next(e)
+  }).catch(($, e, next) => next(e))
+
+  // EN: The band itself: two coloured bars, session and week, and the chime switch.
   // IT: La riga vera e propria: due barre colorate, sessione e settimana.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e) => {
     const l = await read($, lettura)
     await read($, tick)
     const { t } = await testi($)
-    const { Box, Text, Link } = $.ui.resolve(e)
+    const { Box, Text, Link, Button } = $.ui.resolve(e)
     const ora = Date.now()
+    const accesa = await read($, campanella)
+
+    // EN: The switch on the right; turning it on rings once as a confirmation.
+    // IT: Il selettore a destra; accendendolo suona una volta come conferma.
+    const selettore = (
+      <Button
+        key="campanella"
+        label={accesa ? t.campanellaAccesa : t.campanellaSpenta}
+        onPress={async () => {
+          await update($, campanella, v => !v)
+          ultimoSuono = 0
+          avvisa($)
+        }}
+      />
+    )
 
     if (!l || l.finestre.length === 0) {
       return (
         <Box flexDirection="row">
           <Text color={SPENTO}>{t.attesa}</Text>
           <Link href={PAGINA_UTILIZZO}>{t.apriUtilizzo}</Link>
+          <Text color={SPENTO}>   </Text>
+          {selettore}
         </Box>
       )
     }
@@ -265,6 +347,8 @@ export const register: Register = (on, options) => {
         {voce(t.sessione, s, s ? mancano(t, s.resetsAt, ora) : '')}
         <Text color={SPENTO}>   </Text>
         {voce(t.settimana, w, w ? quando(t, w.resetsAt) : '')}
+        <Text color={SPENTO}>   </Text>
+        {selettore}
       </Box>
     )
   })
