@@ -28,8 +28,6 @@ export type Testi = {
   comando: string
   descrizioneComando: string
   erroreLettura: string
-  campanellaAccesa: string
-  campanellaSpenta: string
 }
 
 export const TESTI: Record<Lingua, Testi> = {
@@ -56,8 +54,6 @@ export const TESTI: Record<Lingua, Testi> = {
     comando: 'utilizzo',
     descrizioneComando: 'Mostra i limiti di utilizzo (5 ore e settimanale) e il link alla pagina Utilizzo',
     erroreLettura: 'Lettura dei limiti non riuscita.',
-    campanellaAccesa: '🔔 Campanella ON',
-    campanellaSpenta: '🔕 Campanella OFF',
   },
   en: {
     locale: 'en-GB',
@@ -82,8 +78,6 @@ export const TESTI: Record<Lingua, Testi> = {
     comando: 'usage-limits',
     descrizioneComando: 'Shows the usage limits (5-hour and weekly) and a link to the Usage page',
     erroreLettura: 'Could not read the limits.',
-    campanellaAccesa: '🔔 Chime ON',
-    campanellaSpenta: '🔕 Chime OFF',
   },
 }
 

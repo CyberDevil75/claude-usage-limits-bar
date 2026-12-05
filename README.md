@@ -44,7 +44,7 @@ Any other window the API reports (for example a gateway's `spend_limit`) is list
 
 ### Chime
 
-At the right of the band, the **🔕 Chime OFF** button turns a sound alert on or off **for that chat only**. It is off in every new session; turning it on rings once as a confirmation. While on, it rings:
+In the right corner of the band, an icon button turns a sound alert on (🔔) or off (🔕) **for that chat only**. It is off in every new session; turning it on rings once as a confirmation. While on, it rings:
 
 - when Claude finishes answering;
 - when Claude asks you a question or presents a plan;
@@ -152,7 +152,7 @@ Qualsiasi altra finestra riportata dall'API (per esempio lo `spend_limit` di un 
 
 ### Campanellina
 
-A destra della riga, il pulsante **🔕 Campanella OFF** accende o spegne un avviso sonoro **solo per quella chat**. In ogni nuova sessione è spenta; accendendola suona una volta come conferma. Quando è accesa suona:
+Nell'angolo a destra della riga, un pulsante a icona accende (🔔) o spegne (🔕) un avviso sonoro **solo per quella chat**. In ogni nuova sessione è spenta; accendendola suona una volta come conferma. Quando è accesa suona:
 
 - quando Claude finisce di rispondere;
 - quando Claude ti fa una domanda o presenta un piano;

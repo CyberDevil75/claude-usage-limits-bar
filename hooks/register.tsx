@@ -299,12 +299,12 @@ export const register: Register = (on, options) => {
     const ora = Date.now()
     const accesa = await read($, campanella)
 
-    // EN: The switch on the right; turning it on rings once as a confirmation.
-    // IT: Il selettore a destra; accendendolo suona una volta come conferma.
+    // EN: The icon-only switch in the right corner; turning it on rings once as a confirmation.
+    // IT: Il selettore, solo icona, nell'angolo a destra; accendendolo suona una volta come conferma.
     const selettore = (
       <Button
         key="campanella"
-        label={accesa ? t.campanellaAccesa : t.campanellaSpenta}
+        label={accesa ? '🔔' : '🔕'}
         onPress={async () => {
           await update($, campanella, v => !v)
           ultimoSuono = 0
@@ -315,11 +315,12 @@ export const register: Register = (on, options) => {
 
     if (!l || l.finestre.length === 0) {
       return (
-        <Box flexDirection="row">
-          <Text color={SPENTO}>{t.attesa}</Text>
-          <Link href={PAGINA_UTILIZZO}>{t.apriUtilizzo}</Link>
-          <Text color={SPENTO}>   </Text>
-          {selettore}
+        <Box flexDirection="row" width="100%" justifyContent="space-between">
+          <Box flexDirection="row" flexShrink={1}>
+            <Text color={SPENTO}>{t.attesa}</Text>
+            <Link href={PAGINA_UTILIZZO}>{t.apriUtilizzo}</Link>
+          </Box>
+          <Box flexShrink={0}>{selettore}</Box>
         </Box>
       )
     }
@@ -343,12 +344,13 @@ export const register: Register = (on, options) => {
     const w = trova(l.finestre, 'seven_day')
 
     return (
-      <Box flexDirection="row" flexWrap="wrap">
-        {voce(t.sessione, s, s ? mancano(t, s.resetsAt, ora) : '')}
-        <Text color={SPENTO}>   </Text>
-        {voce(t.settimana, w, w ? quando(t, w.resetsAt) : '')}
-        <Text color={SPENTO}>   </Text>
-        {selettore}
+      <Box flexDirection="row" width="100%" justifyContent="space-between">
+        <Box flexDirection="row" flexWrap="wrap" flexShrink={1}>
+          {voce(t.sessione, s, s ? mancano(t, s.resetsAt, ora) : '')}
+          <Text color={SPENTO}>   </Text>
+          {voce(t.settimana, w, w ? quando(t, w.resetsAt) : '')}
+        </Box>
+        <Box flexShrink={0}>{selettore}</Box>
       </Box>
     )
   })

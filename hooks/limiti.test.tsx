@@ -100,6 +100,6 @@ test('soglie dei colori / colour thresholds', async ($, on) => {
 test('selettore campanellina / chime switch', async ($, on) => {
   on('state.get', stato('it', true))
   const ui = await $.ui.mount({ ...BAND, surface: 'desktop' } as never)
-  expect(await ui.find({ type: 'Button', text: /Campanella OFF/ })).toBeTruthy()
+  expect(await ui.find({ type: 'Button', text: /🔕/ })).toBeTruthy()
   await ui.unmount()
 })
